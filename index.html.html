@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ministry Portal</title>
+<meta name="claude:search" content="Church ministry portal with login and leadership roles: General Overseer, President, General Secretary, Director of Finance, Director of Music, Director of Evangelism. Members, attendance, visitors and converts, finance and charts. Works on phones and computers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--ink:#14244a;--mute:#52617b;--line:#dce3f2;--pri:#9b7400;--pri-ink:#ffffff;--acc:#4169e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a35;--card:#18264b;--ink:#f7f8ff;--mute:#bac5df;--line:#31416c;--pri:#e0bf57;--pri-ink:#0b1743;--acc:#7895ff}}
+:root[data-theme="dark"]{--bg:#101a35;--card:#18264b;--ink:#f7f8ff;--mute:#bac5df;--line:#31416c;--pri:#e0bf57;--pri-ink:#0b1743;--acc:#7895ff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+h1,h2,button,label,input,select,textarea,th{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:1.25rem}header#hdr{border-bottom:4px solid #c9a227}header#hdr h1:after{content:"";display:block;width:54px;height:3px;margin-top:5px;border-radius:2px;background:#c9a227}header p{margin:2px 0 0;color:var(--mute);font-size:.95rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
+nav button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:1rem;white-space:nowrap;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);box-shadow:inset 0 -3px #c9a227}
+main{max-width:1000px;margin:0 auto;padding:16px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.stat b{display:block;font:700 2rem system-ui,sans-serif;color:var(--pri)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px}
+h2{margin:0 0 10px;font-size:1.15rem}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:grid;gap:4px;font-size:.95rem;font-weight:600}
+input,select,textarea{min-height:44px;padding:6px 10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);font-size:1rem}
+input,select,textarea{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+input:hover,select:hover,textarea:hover{transform:perspective(700px) translateY(-2px);border-color:var(--pri);box-shadow:0 6px 14px rgba(20,36,74,.16)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{transform:perspective(700px) translateY(-2px);box-shadow:0 7px 18px rgba(20,36,74,.2)}
+.panel,.stat{box-shadow:0 5px 14px rgba(20,36,74,.09);transition:transform .2s ease,box-shadow .2s ease;transform:perspective(1000px) translateZ(0)}
+.panel:hover,.stat:hover{transform:perspective(1000px) translateY(-3px) rotateX(.5deg);box-shadow:0 13px 25px rgba(20,36,74,.16)}
+.btn,nav button{transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover,nav button:hover{transform:perspective(700px) translateY(-2px);box-shadow:0 7px 14px rgba(20,36,74,.2)}
+@media (prefers-reduced-motion:reduce){.panel:hover,.stat:hover,.btn:hover,nav button:hover,input:hover,select:hover,textarea:hover,input:focus-visible,select:focus-visible,textarea:focus-visible{transform:none}}
+textarea{width:100%;min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.emailentry{display:flex;align-items:center;min-height:44px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);overflow:hidden}.emailentry input{flex:1;width:1%;min-width:0;border:0;border-radius:0;background:transparent;box-shadow:none}.emailentry input:hover,.emailentry input:focus-visible{transform:none;box-shadow:none}.email-domain{padding:0 10px;color:var(--pri);font-weight:700;white-space:nowrap}.emailentry:focus-within{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--pri);color:var(--pri-ink);font-size:1rem;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--mute)}
+.wide{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.note{color:var(--mute);font-size:.9rem}.msg{min-height:1.4em;font-weight:600;color:var(--pri)}
+.login{max-width:440px;margin:0 auto}
+svg text{fill:var(--mute);font:12px system-ui,sans-serif}
+@media print{body *{visibility:hidden}#rcpt,#rcpt *,#minprint,#minprint *{visibility:visible}#rcpt,#minprint{position:absolute;left:0;top:0;width:100%;border:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<nav role="tablist" aria-label="Portal sections" id="nav" hidden></nav>
+<main id="main"></main>
+<script>
+(function(){
+var ROLES={overseer:"Overseer / Founder",president:"President",secretary:"General Secretary",finance_director:"Director of Finance",music_director:"Director of Music",evangelism_director:"Director of Evangelism"};
+var DEPT_OF={music_director:"Music",evangelism_director:"Evangelism"};
+var DEPTS=["Men's Ministry","Women's Ministry","Youth Ministry","Children's Ministry","Evangelism","Music","Ushers","Other"];
+/* w = full control, e = add and edit, r = read only, a = add and read own department */
+var ACC={overseer:{mem:"w",att:"w",vis:"w",fin:"w",minutes:"w"},president:{mem:"r",att:"r",vis:"r",fin:"r",minutes:"r"},secretary:{mem:"w",att:"w",vis:"w",fin:"r",minutes:"w"},finance_director:{fin:"w",minutes:"r"},music_director:{mem:"a",att:"a",fin:"r",minutes:"r"},evangelism_director:{mem:"a",att:"a",vis:"e",fin:"r",minutes:"r"}};
+var KEY="ms_portal_v2",D={mem:[],att:[],attDetail:[],minutes:[],mseq:0,vis:[],finFiles:[],fin:[],users:[],pend:[],exp:[],cash:[],stmt:[],seq:0,org:"UNLEASHED SACRIFICES OF GOD"},me=null,tab="dash",out=null,minuteViewId=null,selfMode=false,finGate=false,fsub="tx",rcpt=null,hf={q:"",type:"",from:"",to:""},bkTxt="",fmon=new Date().toISOString().slice(0,7);
+try{var s=localStorage.getItem(KEY);if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
+if(!Array.isArray(D.attDetail))D.attDetail=[];if(!Array.isArray(D.minutes))D.minutes=[];if(!Array.isArray(D.finFiles))D.finFiles=[];D.mem.forEach(function(x){delete x.church});D.pend.forEach(function(x){delete x.church});if(!D.cleanStart){D.mem=[];D.pend=[];D.cleanStart=true};if(!D.idFormatReady){var maxId=0,idMap={};D.mem.forEach(function(m){if(/^USG12\d{5}$/.test(m.no||""))maxId=Math.max(maxId,+m.no.slice(5))});D.seq=maxId;D.mem.forEach(function(m){var prior=m.no||"";if(!/^USG12\d{5}$/.test(prior)){m.no="";var next=nextMemberId();if(next){m.no=next;idMap[prior]=next}}});D.fin.forEach(function(x){if(idMap[x.mid])x.mid=idMap[x.mid]});D.attDetail.forEach(function(x){if(idMap[x.memberId])x.memberId=idMap[x.memberId]});D.idFormatReady=true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+save();
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){return new Date().toISOString().slice(0,10)}
+function nextMemberId(){var n=Number(D.seq)||0,id="";do{n++;if(n>99999)return"";id="USG12"+String(n).padStart(5,"0")}while(D.mem.some(function(m){return m.no===id}));D.seq=n;return id}
+function hash(p){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("ms:"+p)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function lvl(k){return(ACC[me.role]||{})[k]||""}
+function canRead(k){return lvl(k)!==""}
+function canAdd(k){var l=lvl(k);return l==="w"||l==="e"||l==="a"}
+function canDel(k){return lvl(k)==="w"}
+function rows(k){var l=D[k];if(!me||!lvl(k))return[];if(lvl(k)==="a"){var d=DEPT_OF[me.role];return l.filter(function(x){return x.dept===d})}return l}
+function deptList(allOpt){if(lvl("mem")==="a")return[DEPT_OF[me.role]];return(allOpt?["All"]:[]).concat(DEPTS)}
+function opts(a){return a.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")}
+function fld(id,l,t,x){return'<label>'+l+'<input id="'+id+'" type="'+(t||"text")+'" '+(x||"")+'></label>'}
+function emailField(){return'<label>Email address<span class="emailentry"><input id="em" type="text" inputmode="email" autocomplete="email" pattern="[A-Za-z0-9._%+-]+" aria-describedby="gmailhint" required><span class="email-domain" aria-hidden="true">@gmail.com</span></span><small id="gmailhint" class="note">Enter the address before @gmail.com.</small></label>'}
+function gmailAddress(s){return(s||"").trim().replace(/@gmail\.com$/i,"")+"@gmail.com"}
+function sel(id,l,a){return'<label>'+l+'<select id="'+id+'">'+opts(a)+'</select></label>'}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function msg(t){var e=document.getElementById("msg");if(e)e.textContent=t}
+function table(h,list,k){
+  if(!list.length)return'<p class="note">No records yet.</p>';var del=k&&canDel(k);
+  return'<div class="scroll"><table><thead><tr>'+h.map(function(x){return"<th scope=col>"+x+"</th>"}).join("")+(del?"<th scope=col>Delete</th>":"")+"</tr></thead><tbody>"+
+  list.map(function(r){return"<tr>"+r.c.map(function(c){return"<td>"+(c&&c.h!=null?c.h:esc(c))+"</td>"}).join("")+(del?'<td><button class="btn alt" data-del="'+k+':'+r.id+'">Delete</button></td>':"")+"</tr>"}).join("")+"</tbody></table></div>"}
+function months(){
+  var m={};rows("mem").forEach(function(x){var k=(x.joined||today()).slice(0,7);m[k]=m[k]||{n:0,a:0};m[k].n++});
+  rows("att").forEach(function(x){var k=x.date.slice(0,7);m[k]=m[k]||{n:0,a:0};m[k].a=Math.max(m[k].a,+x.count)});var detailCounts={};D.attDetail.forEach(function(x){if(x.status==="Present"||x.status==="Late"){var key=x.date+"|"+x.type;detailCounts[key]=(detailCounts[key]||0)+1}});Object.keys(detailCounts).forEach(function(key){var k=key.slice(0,7);m[k]=m[k]||{n:0,a:0};m[k].a=Math.max(m[k].a,detailCounts[key])});
+  var all=Object.keys(m).sort(),ks=all.slice(-6),c=0;all.forEach(function(k){if(ks.indexOf(k)<0)c+=m[k].n});
+  return ks.map(function(k){c+=m[k].n;return{k:k,mem:c,att:m[k].a}});
+}
+function chart(){
+  var ms=months();if(!ms.length)return'<p class="note">Charts appear once records are added.</p>';
+  var mx=Math.max.apply(null,ms.map(function(m){return Math.max(m.mem,m.att)}).concat([1])),W=560,H=220,bw=W/ms.length,o="";
+  ms.forEach(function(m,i){var x=i*bw+10,a=m.mem/mx*(H-50),b=m.att/mx*(H-50),w=(bw-24)/2;
+    o+='<rect x="'+x+'" y="'+(H-30-a)+'" width="'+w+'" height="'+a+'" fill="var(--pri)"/><rect x="'+(x+w+2)+'" y="'+(H-30-b)+'" width="'+w+'" height="'+b+'" fill="var(--acc)"/><text x="'+x+'" y="'+(H-12)+'">'+m.k+'</text>'});
+  var t=ms.map(function(m){return m.k+": members "+m.mem+", attendance "+m.att}).join("; ");
+  return'<div class="scroll"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:420px" role="img" aria-label="Membership and attendance by month. '+esc(t)+'">'+o+'</svg></div><p class="note"><span style="color:var(--pri)">\u25a0</span> Members (running total) &nbsp; <span style="color:var(--acc)">\u25a0</span> Highest attendance in the month</p>';
+}
+function tot(t){if(t==="Expenditure")return paid().reduce(function(a,x){return a+ +x.amt},0);return D.fin.filter(function(x){return x.type===t||(t==="Welfare"&&(x.type==="Special offering"||x.type==="Other"))}).reduce(function(a,x){return a+ +x.amt},0)}
+function stat(n,l){return'<div class="stat"><b>'+n+'</b>'+l+'</div>'}
+function tabs(){var t=[["dash","Dashboard"]];[["minutes","Meeting minutes"],["mem","Members"],["att","Attendance"],["vis","Visitors & converts"],["fin","Finance"]].forEach(function(x){if(canRead(x[0]))t.push(x)});if(me.role==="overseer")t.push(["users","Users"]);return t}
+var V={
+login:function(){
+  if(!D.users.length)return'<div class="panel login"><h2>Set up the portal</h2><p>Create the first login. It becomes the Overseer / Founder, who adds everyone else.</p><form id="f">'+fld("n","Your full name","text","required")+fld("pin","PIN (at least 4 characters)","password","required")+'<div class="wide"><button class="btn" type="submit">Create login</button></div></form><p class="msg" id="msg" role="status"></p></div>';
+  return'<div class="panel login"><h2>Log in</h2><form id="f"><label>Name<select id="u">'+D.users.map(function(u){return'<option value="'+u.uid+'">'+esc(u.name)+" \u2013 "+ROLES[u.role]+"</option>"}).join("")+'</select></label>'+fld("pin","PIN","password","required")+'<div class="wide"><button class="btn" type="submit">Log in</button></div></form><p class="msg" id="msg" role="status"></p><p class="note">Are you a church member?</p><button class="btn alt" id="selfreg" type="button">Register or upload my photo</button></div>'},
+self:function(){
+  return'<div class="panel login"><h2>Member registration</h2><p>Fill in your details and add a photo of yourself. A church leader will review it and add you to the member list.</p><form id="sf">'+fld("n","Full name","text","required")+fld("p","Phone number","tel",'required inputmode="numeric" pattern="[0-9]+"')+fld("wa","WhatsApp number","tel",'required inputmode="numeric" pattern="[0-9]+"')+emailField()+fld("dob","Date of birth","date")+sel("g","Gender",["Male","Female"])+sel("ms","Marital status",["Single","Married","Divorced","Widowed","Separated"])+'<label>Photo of yourself<input id="pic" type="file" accept="image/*"></label><div class="wide"><button class="btn" type="submit">Send registration</button><button class="btn alt" type="button" id="back">Back to log in</button></div></form><p class="msg" id="msg" role="status"></p></div>'},
+dash:function(){
+  var t="",la=rows("att").slice().sort(function(a,b){return a.date<b.date?1:-1})[0];
+  if(canRead("mem"))t+=stat(rows("mem").length,"Registered members");
+  if(canRead("att"))t+=stat(la?la.count:0,"Latest attendance"+(la?" ("+esc(la.date)+")":""));
+  if(canRead("vis")){t+=stat(D.vis.filter(function(x){return x.type==="New convert"}).length,"New converts")+stat(D.vis.filter(function(x){return x.status!=="Done"}).length,"Follow-ups open")}
+  if(canRead("fin")&&finGate)t+=stat((tot("Tithe")+tot("Offering")+tot("Donation")+tot("Welfare")).toFixed(2),"Income (GH\u20b5)")+stat(tot("Expenditure").toFixed(2),"Expenditure (GH\u20b5)");
+  var h='<div class="grid">'+t+"</div>";
+  if(canRead("mem")||canRead("att"))h+='<div class="panel"><h2>Membership and attendance trend</h2>'+chart()+"</div>";
+
+  var ex=[["mem","members"],["att","attendance"],["vis","follow-up"],["fin","finance"]].filter(function(x){return canRead(x[0])&&(x[0]!=="fin"||finGate)});
+  h+='<div class="panel"><h2>Reports</h2><div class="wide">'+ex.map(function(x){return'<button class="btn" data-exp="'+x[0]+'">Copy '+x[1]+' for Excel</button>'}).join("")+'</div><p class="note">Copy the text and paste it into Excel or Google Sheets.</p></div>';
+  return h},
+mem:function(){
+  return(canAdd("mem")?'<div class="panel"><h2>Register a member</h2><form id="f">'+fld("n","Full name","text","required")+fld("p","Phone number","tel",'required inputmode="numeric" pattern="[0-9]+"')+fld("wa","WhatsApp number","tel",'required inputmode="numeric" pattern="[0-9]+"')+emailField()+sel("g","Gender",["Male","Female"])+fld("dob","Date of birth","date")+fld("a","Age","number",'min="0" max="120"')+sel("ms","Marital status",["Single","Married","Divorced","Widowed","Separated"])+'<label>Profile picture (optional)<input id="pic" type="file" accept="image/*"></label>'+fld("l","Location / house address")+sel("s","Membership status",["Active","Inactive","Transferred"])+fld("j","Date joined","date",'value="'+today()+'"')+'<div class="wide"><button class="btn" type="submit">Save member</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  pendingPanel()+'<div class="panel"><h2>Members ('+rows("mem").length+')</h2>'+table(["Photo","ID","Name","Phone","WhatsApp","Email","Date of birth","Marital status","Status","Joined"],rows("mem").map(function(m){return{id:m.uid,c:[{h:m.pic?'<img src="'+esc(m.pic)+'" alt="Photo of '+esc(m.name)+'" width="48" height="48" style="border-radius:50%;object-fit:cover">':"-"},m.no,m.name,m.phone,m.wa,m.email,m.dob,m.marital,m.status,m.joined]}}),"mem")+"</div>"},
+att:function(){
+  return(canAdd("att")?'<div class="panel"><h2>Record attendance</h2><form id="f">'+fld("d","Date","date",'value="'+today()+'" required')+sel("t","Service",["Sunday service","Midweek service","Department meeting"])+fld("exec","Executives","number",'min="0"')+fld("c","Number present","number",'min="0" required')+fld("guests","Guests","number",'min="0"')+fld("m","Men","number",'min="0"')+fld("w","Women","number",'min="0"')+fld("k","Children","number",'min="0"')+'<div class="wide"><button class="btn" type="submit">Save attendance</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  (canAdd("att")?'<div class="panel"><h2>Import member attendance</h2><p class="note">Upload a CSV with one row per member and service. Attendance ID is generated automatically. Download the template for the required columns.</p><div class="wide"><button class="btn alt" type="button" data-att-template="1">Download CSV template</button><label>Attendance CSV<input id="attCsv" type="file" accept=".csv,text/csv"></label></div><p class="msg" id="attImportStatus" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Attendance records</h2>'+table(["Date","Service","Executives","Total","Men","Women","Children","Guests"],rows("att").map(function(a){return{id:a.uid,c:[a.date,a.type,a.executives||a.dept,a.count,a.men,a.women,a.kids,a.guests]}}),"att")+"</div>"+
+  '<div class="panel"><h2>Imported member attendance ('+D.attDetail.length+')</h2>'+table(["Attendance ID","Member ID","Member Name","Profile Photo","Department","Cell Group","Service Type","Date","Arrival Time","Attendance Status","Recorded By","Remarks"],D.attDetail.map(function(a){return{id:a.uid,c:[a.attId,a.memberId,a.memberName,a.photo,a.dept,a.cellGroup,a.type,a.date,a.arrivalTime,a.status,a.by,a.remarks]}}))+"</div>"},
+vis:function(){
+  var ed=lvl("vis")==="w"||lvl("vis")==="e";
+  return(canAdd("vis")?'<div class="panel"><h2>Add a visitor or new convert</h2><form id="f">'+fld("n","Full name","text","required")+fld("p","Phone","tel")+sel("t","Type",["Visitor","New convert"])+fld("d","Date","date",'value="'+today()+'"')+fld("o","Assigned to (follow-up person)")+sel("s","Follow-up status",["Pending","Contacted","Visited","Done"])+'<div class="wide"><button class="btn" type="submit">Save record</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Follow-up list</h2>'+table(["Name","Phone","Type","Date","Assigned to","Status"],D.vis.map(function(x){return{id:x.uid,c:[x.name,x.phone,x.type,x.date,x.owner,ed?{h:'<select data-st="'+x.uid+'" aria-label="Status for '+esc(x.name)+'">'+["Pending","Contacted","Visited","Done"].map(function(o){return"<option"+(o===x.status?" selected":"")+">"+o+"</option>"}).join("")+"</select>"}:x.status]}}),"vis")+"</div>"},
+minutes:function(){
+  var list=D.minutes.slice().sort(function(a,b){return a.date<b.date?1:-1}),selected=D.minutes.filter(function(x){return x.uid===minuteViewId})[0];
+  var form=canAdd("minutes")?'<div class="panel"><h2>New meeting minutes</h2><p class="note">All fields start blank. Enter the meeting details, then save the minutes.</p><form id="f">'+'<label>Meeting Type<select id="mt" required><option value="" selected disabled>Select meeting type</option>'+opts(["Regular Meeting","Service","Prayer Sessions","Special Service","Review Session","Evangelical Sessions"])+"</select></label>"+fld("md","Date","date","required")+fld("tm","Time")+fld("venue","Venue")+'<label>Members Present<textarea id="present" rows="3"></textarea></label><label>Members Absent<textarea id="absent" rows="3"></textarea></label><label>Opening Prayer<textarea id="opening" rows="2"></textarea></label><label>Welcome Address<textarea id="welcome" rows="2"></textarea></label><label>Previous Minutes<textarea id="previous" rows="3"></textarea></label><label>Matters Arising<textarea id="arising" rows="3"></textarea></label><label>New Business<textarea id="business" rows="3"></textarea></label><label>Resolutions and Action Points<textarea id="actions" rows="4"></textarea></label><label>Any Other Business<textarea id="aob" rows="3"></textarea></label><label>Next Meeting<textarea id="next" rows="2"></textarea></label><label>Closing Prayer<textarea id="closing" rows="2"></textarea></label>'+fld("prepared","Prepared By")+fld("approved","Approved By")+'<div class="wide"><button class="btn" type="submit">Save meeting minutes</button></div></form><p class="msg" id="msg" role="status"></p></div>':"";
+  var rows=[["Meeting Type","meetingType"],["Date","date"],["Time","time"],["Venue","venue"],["Members Present","present"],["Members Absent","absent"],["Opening Prayer","opening"],["Welcome Address","welcome"],["Previous Minutes","previous"],["Matters Arising","arising"],["New Business","business"],["Resolutions and Action Points","actions"],["Any Other Business","aob"],["Next Meeting","next"],["Closing Prayer","closing"],["Prepared By","prepared"],["Approved By","approved"]];
+  var preview=selected?'<article class="panel" id="minprint"><h2>UNLEASHED SACRIFICES OF GOD</h2><h3>OFFICIAL MEETING MINUTES</h3><p><b>Minutes ID:</b> '+esc(selected.mid)+'</p>'+rows.map(function(r){return'<p><b>'+esc(r[0])+':</b><br><span style="white-space:pre-wrap">'+esc(selected[r[1]]||"")+'</span></p>'}).join("")+'<button class="btn" type="button" data-min-print="1">Print minutes</button></article>':"";
+  return'<div class="heading"><div><div class="eyebrow">Official records</div><h1>Meeting minutes</h1><p>Prepare, save, review and print official ministry meeting minutes.</p></div></div>'+form+'<div class="panel"><h2>Saved minutes ('+list.length+')</h2>'+table(["Minutes ID","Meeting Type","Date","Time","Venue","Prepared By","Approved By","Open"],list.map(function(x){return{id:x.uid,c:[x.mid,x.meetingType,x.date,x.time,x.venue,x.prepared,x.approved,{h:'<button class="btn alt" type="button" data-mv="'+x.uid+'">View</button>'}]}}),"minutes")+'</div>'+preview
+},
+fin_old:function(){
+  return(canAdd("fin")?'<div class="grid">'+stat((tot("Tithe")+tot("Offering")+tot("Donation")+tot("Welfare")).toFixed(2),"Income (GH\u20b5)")+stat(tot("Expenditure").toFixed(2),"Expenditure (GH\u20b5)")+'</div><div class="panel"><h2>Record a transaction</h2><form id="f">'+fld("mi","Member ID (if the giver is a member)")+fld("mn","Member name / contributor")+sel("t","Collection type",["Tithe","Offering","Donation","Welfare","Special offering","Other","Expenditure"])+fld("a","Amount (GH\u20b5)","number",'min="0" step="0.01" required')+sel("pm","Payment method",["Cash","Mobile Money","Bank"])+fld("d","Date","date",'value="'+today()+'" required')+sel("sv","Service",["Sunday service","Midweek service","Special service"])+fld("rb","Received by (financial officer)","text",'value="'+esc(me.name)+'"')+fld("rf","Reference number")+fld("r","Remarks")+'<div class="wide"><button class="btn" type="submit">Save transaction</button></div></form><p class="msg" id="msg" role="status"></p></div>':'<div class="grid">'+stat((tot("Tithe")+tot("Offering")+tot("Donation")+tot("Welfare")).toFixed(2),"Income (GH\u20b5)")+stat(tot("Expenditure").toFixed(2),"Expenditure (GH\u20b5)")+"</div>")+
+  '<div class="panel"><h2>Transactions</h2>'+table(["Transaction ID","Member ID","Member name","Type","Amount","Payment method","Date","Service","Received by","Reference","Remarks"],D.fin.map(function(x){return{id:x.uid,c:[x.tid,x.mid,x.mname,x.type,x.amt,x.pm,x.date,x.service,x.by,x.ref,x.note]}}),"fin")+"</div>"},
+users:function(){
+  return'<div class="panel"><h2>Add a user</h2><form id="f">'+fld("n","Full name","text","required")+'<label>Role<select id="r">'+Object.keys(ROLES).map(function(k){return'<option value="'+k+'">'+ROLES[k]+"</option>"}).join("")+"</select></label>"+fld("pin","PIN (at least 4 characters)","password","required")+'<div class="wide"><button class="btn" type="submit">Add user</button></div></form><p class="msg" id="msg" role="status"></p></div>'+
+  '<div class="panel"><h2>Users</h2>'+table(["Name","Role"],D.users.map(function(u){return{id:u.uid,c:[u.name,ROLES[u.role]]}}),"users")+'</div><div class="panel"><h2>Finance access PIN</h2><p class="note">Set or change the separate PIN required when opening Finance. Share it only with authorized roles: Overseer / Founder, President, General Secretary, Director of Finance, Director of Music, Director of Evangelism.</p><form id="fpin"><label>New finance PIN<input id="newfp" type="password" inputmode="numeric" pattern="[0-9]{6,}" minlength="6" autocomplete="new-password" required></label><div class="wide"><button class="btn" type="submit">Save finance PIN</button></div></form><p class="msg" id="fpinmsg" role="status"></p></div><div class="panel"><h2>Ministry name</h2><form id="orgf">'+fld("o","Name shown at the top","text",'value="'+esc(D.org)+'"')+'<div class="wide"><button class="btn" type="submit">Save name</button></div></form></div>'}
+};
+function parseCsv(text){var rows=[],row=[],cell="",quoted=false;text=String(text).replace(/^\uFEFF/,"");for(var i=0;i<text.length;i++){var c=text[i],n=text[i+1];if(quoted){if(c==='"'&&n==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"')quoted=true;else if(c===","){row.push(cell);cell=""}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}else if(c!=="\r")cell+=c}if(cell!==""||row.length){row.push(cell);rows.push(row)}return rows}
+function importMemberAttendance(e){var f=e.target.files&&e.target.files[0],status=document.getElementById("attImportStatus");if(!f||!status)return;if(!canAdd("att")){status.textContent="You do not have permission to import attendance.";return}var rd=new FileReader();rd.onload=function(){var grid=parseCsv(rd.result);if(grid.length<2){status.textContent="The CSV has no attendance rows.";return}var heads=grid[0].map(function(x){return x.trim().toLowerCase()}),required=["member id","member name","service type","date","attendance status"],missing=required.filter(function(x){return heads.indexOf(x)<0});if(missing.length){status.textContent="Missing required columns: "+missing.join(", ")+". Download the template and try again.";return}function col(row,name){var i=heads.indexOf(name.toLowerCase());return i<0?"":String(row[i]||"").trim()}var added=0,skipped=0,valid=["present","absent","late","excused"];grid.slice(1).forEach(function(row){if(!row.some(function(x){return String(x||"").trim()}))return;var id=col(row,"member id"),name=col(row,"member name"),date=col(row,"date"),state=col(row,"attendance status").toLowerCase();if(!id||!name||!date||valid.indexOf(state)<0){skipped++;return}var member=D.mem.filter(function(m){return m.no===id})[0];D.aseq=(D.aseq||D.attDetail.length||0)+1;D.attDetail.push({uid:uid(),attId:"ATT-"+String(D.aseq).padStart(6,"0"),memberId:id,memberName:name,photo:col(row,"profile photo")||(member&&member.pic)||"",dept:col(row,"department")||(member&&member.dept)||"",cellGroup:col(row,"cell group"),type:col(row,"service type"),date:date,arrivalTime:col(row,"arrival time"),status:state.charAt(0).toUpperCase()+state.slice(1),by:col(row,"recorded by")||(me&&me.name)||"",remarks:col(row,"remarks")});added++});save();render();var m=document.getElementById("attImportStatus");if(m)m.textContent=added+" attendance record"+(added===1?"":"s")+" imported; "+skipped+" invalid row"+(skipped===1?" was":"s were")+" skipped. Attendance IDs were generated automatically."};rd.onerror=function(){status.textContent="The CSV could not be read. Please try another file."};rd.readAsText(f)}
+function readPic(){var f=document.getElementById("pic");f=f&&f.files&&f.files[0];if(!f)return Promise.resolve("");return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=function(){res("")};im.src=r.result};r.onerror=function(){res("")};r.readAsDataURL(f)})}
+function pendingPanel(){if(lvl("mem")!=="w"||!D.pend.length)return"";return'<div class="panel"><h2>Waiting for approval ('+D.pend.length+')</h2><p class="note">Members who registered themselves. Choose a department and approve, or remove.</p>'+table(["Photo","Name","Phone","Action"],D.pend.map(function(x){return{id:x.uid,c:[{h:x.pic?'<img src="'+esc(x.pic)+'" alt="Photo of '+esc(x.name)+'" width="48" height="48" style="border-radius:50%;object-fit:cover">':"-"},x.name,x.phone,{h:'<select data-pd="'+x.uid+'" aria-label="Department for '+esc(x.name)+'">'+opts(DEPTS)+'</select> <button class="btn" data-ap="'+x.uid+'">Approve</button> <button class="btn alt" data-rj="'+x.uid+'">Delete</button>'}]}}))+"</div>"}
+async function selfSubmit(e){e.preventDefault();var pic=await readPic();D.pend.push({uid:uid(),name:v("n"),phone:v("p"),wa:v("wa"),email:gmailAddress(v("em")),dob:v("dob"),gender:v("g"),marital:v("ms"),pic:pic,date:today()});save();document.getElementById("sf").reset();msg("Thank you. Your registration was sent to the church leaders.")}
+/* ===== Finance module ===== */
+var ITYPES=["Tithe","Offering","Donation","Welfare","Special offering","Other"],CATS=["Utilities","Salaries & allowances","Maintenance & repairs","Welfare & benevolence","Evangelism","Transport","Equipment & supplies","Other"],METH=["Cash","Mobile Money","Bank"];
+function gh(n){return(+n||0).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function paid(){return D.exp.filter(function(x){return x.status==="Paid"})}
+function sum(l,f){return l.reduce(function(a,x){return a+(+f(x)||0)},0)}
+function inMonth(d,m){return(d||"").slice(0,7)===m}
+function cashDay(d){var i=sum(D.fin.filter(function(x){return x.date===d&&x.pm==="Cash"}),function(x){return x.amt}),o=sum(paid().filter(function(x){return x.date===d&&x.pm==="Cash"}),function(x){return x.amt});return{i:i,o:o,e:i-o}}
+function rcptText(x){return[D.org,"OFFICIAL RECEIPT","Receipt no: "+x.rid,"Transaction ID: "+x.tid,"Date: "+x.date,"Received from: "+(x.mname||"Not stated")+(x.mid?" (Member ID "+x.mid+")":""),"Amount: GHS "+gh(x.amt),"Collection type: "+x.type,"Payment method: "+x.pm+(x.ref?" (ref "+x.ref+")":""),"Service: "+(x.service||""),"Received by: "+(x.by||""),x.note?"Remarks: "+x.note:""].filter(Boolean).join("\n")}
+function rcptPanel(){var x=D.fin.filter(function(r){return r.uid===rcpt})[0];if(!x)return"";
+  return'<div class="panel" id="rcpt"><h2>Receipt '+esc(x.rid)+'</h2><p><b>'+esc(D.org)+'</b><br>Official receipt</p><div class="scroll"><table><tbody>'+[["Receipt no.",x.rid],["Transaction ID",x.tid],["Date",x.date],["Received from",(x.mname||"Not stated")+(x.mid?" (Member ID "+x.mid+")":"")],["Amount","GHS "+gh(x.amt)],["Collection type",x.type],["Payment method",x.pm+(x.ref?" - ref "+x.ref:"")],["Service",x.service],["Received by",x.by],["Remarks",x.note]].map(function(r){return"<tr><th scope=row>"+r[0]+"</th><td>"+esc(r[1])+"</td></tr>"}).join("")+'</tbody></table></div><div class="wide" style="margin-top:10px"><button class="btn" data-prn="1">Print receipt</button><button class="btn alt" data-rcc="1">Copy text for WhatsApp</button><button class="btn alt" data-rcx="1">Close</button></div></div>'}
+function histRows(){var r=[];
+  D.fin.forEach(function(x){r.push({d:x.date,id:x.tid,rc:x.rid,u:x.uid,t:x.type,w:(x.mname||"")+(x.mid?" ("+x.mid+")":""),a:+x.amt,m:x.pm,f:x.ref,b:x.by,n:x.note,s:x.service})});
+  paid().forEach(function(x){r.push({d:x.date,id:x.eid,rc:"",u:"",t:x.cat,w:x.payee,a:-x.amt,m:x.pm,f:x.ref,b:x.paidBy,n:x.desc,s:""})});return r}
+function histHtml(){var q=hf.q.toLowerCase(),r=histRows().filter(function(x){return(!hf.type||x.t===hf.type)&&(!hf.from||x.d>=hf.from)&&(!hf.to||x.d<=hf.to)&&(!q||[x.id,x.rc,x.t,x.w,x.m,x.f,x.b,x.n,x.s,x.d,x.a].join(" ").toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.d<b.d?1:-1});
+  return'<p class="note">'+r.length+' records. Net: GHS '+gh(sum(r,function(x){return x.a}))+' (money paid out shows as negative).</p>'+table(["Date","Transaction ID","Receipt","Type","Name / payee","Amount (GHS)","Method","Reference","By","Remarks"],r.map(function(x){return{id:x.id,c:[x.d,x.id,x.u?{h:'<button class="btn alt" data-rc="'+x.u+'">'+esc(x.rc)+'</button>'}:"-",x.t,x.w,x.a.toFixed(2),x.m,x.f,x.b,x.n]}}))}
+function trail(x){return["Requested by "+x.reqBy+" on "+x.reqDate].concat(x.apprBy?[(x.status==="Rejected"?"Rejected":"Approved")+" by "+x.apprBy+" on "+x.apprDate+(x.apprBy===x.reqBy?" (same person)":"")]:[]).concat(x.paidBy?["Paid by "+x.paidBy+" on "+x.paidDate]:[]).join("; ")}
+function exAct(x){var h="",W=lvl("fin")==="w",ov=me.role==="overseer";
+  if(x.status==="Requested"&&ov)h+='<button class="btn" data-xa="'+x.uid+':Approved">Approve</button> <button class="btn alt" data-xa="'+x.uid+':Rejected">Reject</button> ';
+  if(x.status==="Approved"&&W)h+='<button class="btn" data-xa="'+x.uid+':Paid">Mark as paid</button> ';
+  if((x.status==="Requested"||x.status==="Rejected")&&W)h+='<button class="btn alt" data-rm="exp:'+x.uid+'">Delete</button>';
+  return h||"-"}
+function recon(m){var sys=[];
+  D.fin.forEach(function(x){if(x.pm!=="Cash"&&inMonth(x.date,m))sys.push({a:x.pm,r:(x.ref||"").trim().toLowerCase(),v:+x.amt,id:x.tid,ref:x.ref})});
+  paid().forEach(function(x){if(x.pm!=="Cash"&&inMonth(x.date,m))sys.push({a:x.pm,r:(x.ref||"").trim().toLowerCase(),v:-x.amt,id:x.eid,ref:x.ref})});
+  var st=D.stmt.filter(function(x){return inMonth(x.date,m)}).map(function(x){var r=(x.ref||"").trim().toLowerCase(),v=x.kind==="out"?-x.amt:+x.amt,hit=r?sys.filter(function(s){return!s.used&&s.a===x.acct&&s.r===r})[0]:null,res;
+    if(hit){hit.used=1;res=Math.abs(hit.v-v)<0.005?"Matched ("+hit.id+")":"Amount differs ("+hit.id+" recorded "+gh(hit.v)+")"}else res="Not in records";
+    return{x:x,v:v,res:res}});
+  return{sys:sys,st:st}}
+function msRows(m){var inc=D.fin.filter(function(x){return inMonth(x.date,m)}),ex=paid().filter(function(x){return inMonth(x.date,m)}),r=[["Income",null,1]];
+  ITYPES.forEach(function(t){var s=sum(inc.filter(function(x){return x.type===t}),function(x){return x.amt});if(s)r.push([t,s])});
+  var ti=sum(inc,function(x){return x.amt});r.push(["Total income",ti,1],["Income by payment method",null,1]);
+  METH.forEach(function(t){var s=sum(inc.filter(function(x){return x.pm===t}),function(x){return x.amt});if(s)r.push([t,s])});
+  r.push(["Expenditure (paid)",null,1]);
+  CATS.forEach(function(t){var s=sum(ex.filter(function(x){return x.cat===t}),function(x){return x.amt});if(s)r.push([t,s])});
+  var te=sum(ex,function(x){return x.amt});r.push(["Total expenditure",te,1],[ti-te>=0?"Surplus for the month":"Deficit for the month",ti-te,1]);return r}
+function finRows(k){
+  if(k==="tx")return{n:"transactions",r:[["Transaction ID","Receipt no","Date","Member ID","Member name","Collection type","Amount (GHS)","Payment method","Service","Received by","Reference number","Remarks"]].concat(D.fin.map(function(x){return[x.tid,x.rid,x.date,x.mid,x.mname,x.type,x.amt,x.pm,x.service,x.by,x.ref,x.note]}))};
+  if(k==="ex")return{n:"expenditure",r:[["Expenditure ID","Date","Category","Payee","Description","Amount (GHS)","Payment method","Reference","Status","Requested by","Approved or rejected by","Paid by"]].concat(D.exp.map(function(x){return[x.eid,x.date,x.cat,x.payee,x.desc,x.amt,x.pm,x.ref,x.status,x.reqBy,x.apprBy,x.paidBy]}))};
+  if(k==="cr")return{n:"daily-cash",r:[["Date","Cash received","Cash paid out","Expected cash","Cash counted","Difference","Recorded by","Note"]].concat(D.cash.map(function(x){return[x.date,x.inn,x.out,x.exp,x.cnt,x.diff,x.by,x.note]}))};
+  if(k==="st")return{n:"bank-momo-statement",r:[["Date","Account","Reference","Direction","Amount (GHS)","Description"]].concat(D.stmt.map(function(x){return[x.date,x.acct,x.ref,x.kind==="out"?"Money out":"Money in",x.amt,x.desc]}))};
+  return{n:"monthly-statement-"+fmon,r:[["Item","Amount (GHS)"]].concat(msRows(fmon).map(function(r){return[r[0],r[1]==null?"":r[1]]}))}}
+function dl(name,text,mime){try{var b=new Blob([text],{type:mime||"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+function finExport(k){if(!canRead("fin")||!finGate)return;var R=finRows(k);
+  out={name:R.n,text:R.r.map(function(r){return r.map(function(c){return String(c==null?"":c).replace(/\t|\n/g," ")}).join("\t")}).join("\n")};
+  dl(R.n+".csv",R.r.map(function(r){return r.map(function(c){return'"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n"));render()}
+function fsubnav(){var np=D.exp.filter(function(x){return x.status==="Requested"}).length;
+  return'<div class="wide" role="group" aria-label="Finance sections" style="margin-bottom:4px">'+[["tx","Transactions"],["ex","Expenditure"+(np?" ("+np+")":"")],["cr","Daily cash"],["bk","Bank &amp; Mobile Money"],["ms","Monthly statement"],["doc","Documents"],["bu","Backup &amp; export"]].map(function(t){return'<button class="btn'+(t[0]===fsub?"":" alt")+'" data-fs="'+t[0]+'"'+(t[0]===fsub?' aria-current="page"':"")+'>'+t[1]+'</button>'}).join("")+'</div>'}
+function monthPick(){return'<div class="panel"><label>Month<input type="month" data-fm="1" value="'+esc(fmon)+'"></label></div>'}
+var FS={};
+FS.tx=function(){var W=canAdd("fin"),i=sum(D.fin,function(x){return x.amt}),o=sum(paid(),function(x){return x.amt});
+  return'<div class="grid">'+stat(gh(i),"Income (GHS)")+stat(gh(o),"Expenditure paid (GHS)")+stat(gh(i-o),"Balance (GHS)")+'</div>'+rcptPanel()+
+  (W?'<div class="panel"><h2>Record a collection</h2><form id="f">'+fld("mi","Member ID (if the giver is a member)")+fld("mn","Member name / contributor")+sel("t","Collection type",ITYPES)+fld("a","Amount (GHS)","number",'min="0" step="0.01" required')+sel("pm","Payment method",METH)+fld("d","Date","date",'value="'+today()+'" required')+sel("sv","Service",["Sunday service","Midweek service","Special service"])+fld("rb","Received by (financial officer)","text",'value="'+esc(me.name)+'"')+fld("rf","Reference number")+fld("r","Remarks")+'<div class="wide"><button class="btn" type="submit">Save and issue receipt</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Search transaction history</h2><div class="grid"><label>Search<input data-hf="q" type="search" value="'+esc(hf.q)+'"></label><label>Type<select data-hf="type"><option value="">All types</option>'+ITYPES.concat(CATS).filter(function(t,j,a){return a.indexOf(t)===j}).map(function(t){return'<option'+(hf.type===t?" selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select></label><label>From<input data-hf="from" type="date" value="'+esc(hf.from)+'"></label><label>To<input data-hf="to" type="date" value="'+esc(hf.to)+'"></label></div><div id="hist">'+histHtml()+'</div></div>'};
+FS.ex=function(){var W=canAdd("fin"),rq=D.exp.filter(function(x){return x.status==="Requested"}),ap=D.exp.filter(function(x){return x.status==="Approved"}),l=D.exp.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return'<div class="grid">'+stat(rq.length,"Waiting for approval")+stat(ap.length,"Approved, not yet paid")+stat(gh(sum(paid(),function(x){return x.amt})),"Paid out (GHS)")+'</div>'+
+  (W?'<div class="panel"><h2>Request an expenditure</h2><p class="note">The General Overseer approves each request. Money counts as spent only when it is marked as paid.</p><form id="xf">'+fld("d","Date of expenditure","date",'value="'+today()+'" required')+sel("t","Category",CATS)+fld("n","Paid to (payee)","text","required")+fld("r","Description / purpose","text","required")+fld("a","Amount (GHS)","number",'min="0" step="0.01" required')+sel("pm","Payment method",METH)+fld("rf","Reference number (if any)")+'<div class="wide"><button class="btn" type="submit">Submit for approval</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Expenditure and approvals</h2>'+table(["ID","Date","Category","Payee","Description","Amount (GHS)","Method","Status","Approval trail","Action"],l.map(function(x){return{id:x.uid,c:[x.eid,x.date,x.cat,x.payee,x.desc,gh(x.amt),x.pm,x.status,trail(x),{h:exAct(x)}]}}))+'</div>'};
+FS.cr=function(){var W=canAdd("fin"),c=cashDay(today());
+  return'<div class="grid">'+stat(gh(c.i),"Cash received today")+stat(gh(c.o),"Cash paid out today")+stat(gh(c.e),"Cash expected today")+'</div>'+
+  (W?'<div class="panel"><h2>Count the cash</h2><p class="note">Enter the cash you counted. It is compared with cash collections minus cash expenditure paid on that date.</p><form id="cf">'+fld("d","Date","date",'value="'+today()+'" required')+fld("a","Cash counted (GHS)","number",'min="0" step="0.01" required')+fld("r","Note")+'<div class="wide"><button class="btn" type="submit">Save cash count</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Daily cash reconciliation</h2>'+table(["Date","Cash received","Cash paid out","Expected","Counted","Difference","Result","Recorded by","Note"],D.cash.slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(x){return{id:x.uid,c:[x.date,gh(x.inn),gh(x.out),gh(x.exp),gh(x.cnt),gh(x.diff),Math.abs(x.diff)<0.005?"Balanced":x.diff>0?"Over by "+gh(x.diff):"Short by "+gh(-x.diff),x.by,x.note]}}))+'</div>'};
+FS.bk=function(){var W=canAdd("fin"),R=recon(fmon),un=R.sys.filter(function(s){return!s.used});
+  var sm=["Bank","Mobile Money"].map(function(a){var s=sum(R.st.filter(function(z){return z.x.acct===a}),function(z){return z.v}),y=sum(R.sys.filter(function(z){return z.a===a}),function(z){return z.v});return{id:a,c:[a,gh(s),gh(y),gh(s-y),R.st.filter(function(z){return z.x.acct===a&&z.res.indexOf("Matched")===0}).length+" of "+R.st.filter(function(z){return z.x.acct===a}).length+" lines matched"]}});
+  return monthPick()+'<div class="panel"><h2>Reconciliation summary</h2>'+table(["Account","Statement total (GHS)","Recorded total (GHS)","Difference","Matching"],sm)+'<p class="note">Money in counts as positive and money out as negative. Lines are matched by account and reference number, so enter the reference on every Bank and Mobile Money transaction.</p></div>'+
+  (W?'<div class="panel"><h2>Add a statement line</h2><p class="note">Copy lines from the bank statement or the Mobile Money statement.</p><form id="sl">'+fld("d","Date","date",'value="'+today()+'" required')+sel("t","Account",["Bank","Mobile Money"])+sel("k","Direction",["Money in","Money out"])+fld("a","Amount (GHS)","number",'min="0" step="0.01" required')+fld("rf","Reference number (as on the statement)")+fld("r","Description")+'<div class="wide"><button class="btn" type="submit">Save statement line</button></div></form><p class="msg" id="msg" role="status"></p></div>':"")+
+  '<div class="panel"><h2>Statement lines</h2>'+table(["Date","Account","Reference","Amount (GHS)","Result","Action"],R.st.map(function(z){return{id:z.x.uid,c:[z.x.date,z.x.acct,z.x.ref,gh(z.v),z.res,W?{h:'<button class="btn alt" data-rm="stmt:'+z.x.uid+'">Delete</button>'}:""]}}))+'</div>'+
+  '<div class="panel"><h2>Recorded but not on the statement</h2>'+table(["Record","Account","Reference","Amount (GHS)"],un.map(function(s){return{id:s.id,c:[s.id,s.a,s.ref,gh(s.v)]}}))+'</div>'};
+FS.ms=function(){var r=msRows(fmon);
+  return monthPick()+'<div class="panel"><h2>Monthly financial statement - '+esc(fmon)+'</h2>'+table(["Item","Amount (GHS)"],r.map(function(x,j){return{id:j,c:[x[2]?{h:"<b>"+esc(x[0])+"</b>"}:x[0],x[1]==null?"":gh(x[1])]}}))+'<p class="note">Only expenditure marked as paid is counted.</p><div class="wide"><button class="btn" data-fx="ms">Download or copy for Excel</button></div></div>'};
+FS.bu=function(){var ov=me.role==="overseer";
+  return'<div class="panel"><h2>Export records</h2><p class="note">Each button downloads a CSV file for Excel. If downloads are blocked, the text appears below to copy and paste.</p><div class="wide">'+[["tx","Transactions and receipts"],["ex","Expenditure and approvals"],["cr","Daily cash counts"],["st","Bank and Mobile Money lines"],["ms","Monthly statement"]].map(function(t){return'<button class="btn" data-fx="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div><p class="note">The monthly statement uses the month chosen in the Monthly statement section.</p></div>'+
+  '<div class="panel"><h2>Backup</h2><p class="note">Last backup: '+esc(D.lastBackup||"never")+'. Make a backup after each week of entries and keep the file safe. It contains the finance records.</p><div class="wide"><button class="btn" data-bk="1">Create backup</button></div>'+(bkTxt?'<label style="margin-top:10px">Backup text<textarea readonly>'+esc(bkTxt)+'</textarea></label>':"")+'</div>'+
+  (ov?'<div class="panel"><h2>Restore a backup</h2><p class="note">This replaces all finance records on this device with the backup.</p><label>Backup file<input type="file" accept=".json,.txt" data-rf="1"></label><label>Or paste the backup text<textarea id="rsin"></textarea></label><div class="wide"><button class="btn alt" data-rs="1">Restore backup</button></div><p class="msg" id="msg" role="status"></p></div>':"")};
+FS.doc=function(){var W=canAdd("fin"),items=D.finFiles.slice().sort(function(a,b){return a.date<b.date?1:-1});return(W?'<div class="panel"><h2>Upload a finance document</h2><p class="note">Attach receipts, statements, vouchers or supporting documents. Files up to 1 MB are stored in this browser with the finance records.</p><form id="docform"><label>Choose a file<input id="finfile" type="file" accept=".pdf,.png,.jpg,.jpeg,.csv,.xls,.xlsx,.doc,.docx,application/pdf,image/png,image/jpeg,text/csv" required></label><label>Description (optional)<input id="findesc" type="text"></label><div class="wide"><button class="btn" type="submit">Upload document</button></div></form><p class="msg" id="docmsg" role="status"></p></div>':"")+'<div class="panel"><h2>Finance documents ('+items.length+')</h2>'+(items.length?'<div class="scroll"><table><thead><tr><th scope="col">File</th><th scope="col">Description</th><th scope="col">Date added</th><th scope="col">Added by</th><th scope="col">Download</th>'+(canDel("fin")?'<th scope="col">Remove</th>':"")+'</tr></thead><tbody>'+items.map(function(x){return'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.description)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.by)+'</td><td><a href="'+esc(x.data)+'" download="'+esc(x.name)+'">Download</a></td>'+(canDel("fin")?'<td><button class="btn alt" type="button" data-fdel="'+x.uid+'">Delete</button></td>':"")+'</tr>'}).join("")+'</tbody></table></div>':'<p class="note">No finance documents uploaded yet.</p>')+'</div>'};
+V.fin=function(){if(!finGate)return '<div class="panel login"><h2>Finance access</h2><p>Enter the finance PIN. Access is limited to the six authorized leadership roles.</p>'+(D.financePinHash?'<form id="fg"><label>Finance PIN<input id="fp" type="password" inputmode="numeric" autocomplete="off" required></label><div class="wide"><button class="btn" type="submit">Unlock finance</button></div></form><p class="msg" id="fgmsg" role="status"></p>':'<p class="note">The finance PIN has not been set. The Overseer / Founder can set it in Users.</p>')+'</div>';return fsubnav()+FS[fsub]()};
+function finSubmit(e){e.preventDefault();if(lvl("fin")!=="w")return;var id=e.target.id,o;
+  if(id==="xf"){D.eseq=(D.eseq||0)+1;var eid="E-"+String(D.eseq).padStart(5,"0");D.exp.push({uid:uid(),eid:eid,date:v("d"),cat:v("t"),payee:v("n"),desc:v("r"),amt:v("a"),pm:v("pm"),ref:v("rf"),status:"Requested",reqBy:me.name,reqDate:today()});o="Request "+eid+" sent for approval."}
+  else if(id==="cf"){var d=v("d"),c=cashDay(d),ct=+v("a"),df=Math.round((ct-c.e)*100)/100;D.cash=D.cash.filter(function(x){return x.date!==d});D.cash.push({uid:uid(),date:d,inn:c.i,out:c.o,exp:c.e,cnt:ct,diff:df,by:me.name,note:v("r")});o="Cash count saved for "+d+"."}
+  else if(id==="sl"){D.stmt.push({uid:uid(),date:v("d"),acct:v("t"),ref:v("rf"),kind:v("k")==="Money out"?"out":"in",amt:v("a"),desc:v("r")});o="Statement line saved."}
+  else return;
+  save();render();msg(o)}
+document.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.hf;if(!k)return;hf[k]=e.target.value;var h=document.getElementById("hist");if(h)h.innerHTML=histHtml()});
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};
+  if(d.fm!==undefined){fmon=t.value||fmon;render()}
+  if(d.rf!==undefined&&t.files&&t.files[0]){var r=new FileReader();r.onload=function(){var a=document.getElementById("rsin");if(a)a.value=r.result};r.readAsText(t.files[0])}});
+/* ===== end finance module ===== */
+function pass(k){return k==="users"}
+async function submit(e){
+  e.preventDefault();var o;
+  if(!D.users.length){var n=v("n"),p=v("pin");if(!n||p.length<4){msg("Enter a name and a PIN of at least 4 characters.");return}D.users.push({uid:uid(),name:n,role:"overseer",h:await hash(p)});me=D.users[0];save();tab="dash";render();return}
+  if(!me){var u=D.users.filter(function(x){return x.uid===v("u")})[0];if(u&&u.h===await hash(v("pin"))){me=u;tab="dash";render()}else msg("Wrong PIN. Try again.");return}
+  if(tab==="users"){var p2=v("pin");if(p2.length<4){msg("PIN must be at least 4 characters.");return}D.users.push({uid:uid(),name:v("n"),role:v("r"),h:await hash(p2)});o="User added."}
+  else if(!canAdd(tab))return;
+  else if(tab==="mem"){var pic=await readPic();var id=nextMemberId();if(!id){msg("No more IDs are available in the USG12##### sequence.");return}D.mem.push({uid:uid(),no:id,name:v("n"),phone:v("p"),wa:v("wa"),email:gmailAddress(v("em")),gender:v("g"),dob:v("dob"),age:v("a"),marital:v("ms"),loc:v("l"),dept:DEPT_OF[me.role]||"",status:v("s"),joined:v("j"),pic:pic});o="Member saved with ID "+id+"."}
+  else if(tab==="att"){D.att.push({uid:uid(),date:v("d"),type:v("t"),executives:v("exec"),count:v("c"),men:v("m"),women:v("w"),kids:v("k"),guests:v("guests")});o="Attendance saved."}
+  else if(tab==="vis"){D.vis.push({uid:uid(),name:v("n"),phone:v("p"),type:v("t"),date:v("d"),owner:v("o"),status:v("s")});o="Record saved."}
+  else if(tab==="minutes"){D.mseq=(D.mseq||D.minutes.length||0)+1;var mid="MIN-"+String(D.mseq).padStart(5,"0");D.minutes.push({uid:uid(),mid:mid,meetingType:v("mt"),date:v("md"),time:v("tm"),venue:v("venue"),present:v("present"),absent:v("absent"),opening:v("opening"),welcome:v("welcome"),previous:v("previous"),arising:v("arising"),business:v("business"),actions:v("actions"),aob:v("aob"),next:v("next"),closing:v("closing"),prepared:v("prepared"),approved:v("approved")});minuteViewId=D.minutes[D.minutes.length-1].uid;o="Meeting minutes "+mid+" saved."}else if(tab==="fin"){D.rseq=(D.rseq||0)+1;var rid="R-"+String(D.rseq).padStart(5,"0");D.tseq=(D.tseq||0)+1;var tid="T-"+String(D.tseq).padStart(5,"0");D.fin.push({uid:uid(),tid:tid,rid:rid,mid:v("mi"),mname:v("mn"),type:v("t"),amt:v("a"),pm:v("pm"),date:v("d"),service:v("sv"),by:v("rb"),ref:v("rf"),note:v("r")});o="Saved as "+tid+". Receipt "+rid+" issued. Open it from the history list below."}
+  save();render();msg(o);
+}
+function render(){
+  var hd=document.getElementById("hdr"),nav=document.getElementById("nav"),m=document.getElementById("main");
+  hd.innerHTML='<div><h1>'+(me?esc(D.org):"Ministry Portal")+'</h1><p>'+(me?esc(me.name)+" \u00b7 "+ROLES[me.role]:"Ministry portal")+"</p></div>"+(me?'<div class="wide">'+(me.role==="overseer"?'<button class="btn alt" id="rn">Change ministry name</button>':"")+'<button class="btn alt" id="out">Log out</button></div>':"");
+  document.title=me?D.org+" Portal":"Ministry Portal";
+  if(!me){nav.hidden=true;m.innerHTML=selfMode?V.self():V.login()}
+  else{nav.hidden=false;if(!V[tab]||(tab!=="dash"&&tab!=="users"&&!canRead(tab))||(tab==="users"&&me.role!=="overseer"))tab="dash";
+    nav.innerHTML=tabs().map(function(t){return'<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+t[1]+"</button>"}).join("");
+    m.innerHTML=V[tab]()+(out?'<div class="panel"><h2>Copy '+esc(out.name)+'</h2><textarea readonly aria-label="Report text">'+esc(out.text)+'</textarea><p class="note">Select all, copy, and paste into Excel or Google Sheets.</p></div>':"")}
+  var f=document.getElementById("f");if(f)f.addEventListener("submit",submit);
+["p","wa"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")})});var em=document.getElementById("em");if(em)em.addEventListener("input",function(){this.value=this.value.replace(/@gmail\.com$/i,"").replace(/[^A-Za-z0-9._%+-]/g,"")});
+  var sf=document.getElementById("sf");if(sf)sf.addEventListener("submit",selfSubmit);var sr=document.getElementById("selfreg");if(sr)sr.onclick=function(){selfMode=true;render()};var bk=document.getElementById("back");if(bk)bk.onclick=function(){selfMode=false;render()};
+  ["xf","cf","sl"].forEach(function(i){var el=document.getElementById(i);if(el)el.addEventListener("submit",finSubmit)});
+  var ac=document.getElementById("attCsv");if(ac)ac.addEventListener("change",importMemberAttendance);
+var df=document.getElementById("docform");if(df)df.addEventListener("submit",function(e){e.preventDefault();if(lvl("fin")!=="w")return;var file=document.getElementById("finfile").files[0],m=document.getElementById("docmsg");if(!file)return;var ext=file.name.split(".").pop().toLowerCase(),allowed=["pdf","png","jpg","jpeg","csv","xls","xlsx","doc","docx"];if(allowed.indexOf(ext)<0){m.textContent="Choose a PDF, image, CSV, spreadsheet or document file.";return}if(file.size>1048576){m.textContent="This file is larger than 1 MB. Choose a smaller file.";return}var reader=new FileReader();reader.onload=function(){D.finFiles.push({uid:uid(),name:file.name,type:file.type,description:document.getElementById("findesc").value.trim(),date:today(),by:me.name,data:reader.result});save();render();var note=document.getElementById("docmsg");if(note)note.textContent="Finance document uploaded."};reader.onerror=function(){m.textContent="The selected file could not be read."};reader.readAsDataURL(file)});
+  var fg=document.getElementById("fg");if(fg)fg.addEventListener("submit",async function(e){e.preventDefault();var x=document.getElementById("fgmsg");if(!canRead("fin")||await hash(v("fp"))!==D.financePinHash){x.textContent="Incorrect finance PIN or this account is not authorized.";return}finGate=true;render()});
+  var fpin=document.getElementById("fpin");if(fpin)fpin.addEventListener("submit",async function(e){e.preventDefault();var pin=v("newfp");if(!/^\d{6,}$/.test(pin)){document.getElementById("fpinmsg").textContent="Use at least 6 digits.";return}D.financePinHash=await hash(pin);save();fpin.reset();document.getElementById("fpinmsg").textContent="Finance PIN saved."});
+  var of=document.getElementById("orgf");if(of)of.addEventListener("submit",function(e){e.preventDefault();if(v("o")){D.org=v("o");save();render()}});
+  var o=document.getElementById("out");if(o)o.onclick=function(){me=null;finGate=false;out=null;render()};
+  var rn=document.getElementById("rn");if(rn)rn.onclick=function(){tab="users";render();var i=document.getElementById("o");if(i){i.scrollIntoView();i.focus()}};
+}
+function report(k){
+  if(k==="fin"&&(!canRead("fin")||!finGate))return;
+  var R={mem:["members",["ID","Name","Phone","WhatsApp","Email","Gender","Date of birth","Age","Marital status","Location","Status","Joined"],function(x){return[x.no,x.name,x.phone,x.wa,x.email,x.gender,x.dob,x.age,x.marital,x.loc,x.status,x.joined]}],att:["member-attendance",["Attendance ID","Member ID","Member Name","Profile Photo","Department","Cell Group","Service Type","Date","Arrival Time","Attendance Status","Recorded By","Remarks"],function(x){return[x.attId,x.memberId,x.memberName,x.photo,x.dept,x.cellGroup,x.type,x.date,x.arrivalTime,x.status,x.by,x.remarks]}],vis:["follow-up",["Name","Phone","Type","Date","Assigned to","Status"],function(x){return[x.name,x.phone,x.type,x.date,x.owner,x.status]}],fin:["finance",["Transaction ID","Member ID","Member name","Collection type","Amount (GHS)","Payment method","Date","Service","Received by","Reference number","Remarks"],function(x){return[x.tid,x.mid,x.mname,x.type,x.amt,x.pm,x.date,x.service,x.by,x.ref,x.note]}]}[k];
+  var list=k==="att"?D.attDetail:(k==="vis"||k==="fin"?D[k]:rows(k));
+  out={name:R[0],text:[R[1]].concat(list.map(R[2])).map(function(r){return r.map(function(c){return String(c==null?"":c).replace(/\t|\n/g," ")}).join("\t")}).join("\n")};
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||!me)return;
+  if(b.dataset.tab){tab=b.dataset.tab;finGate=false;out=null;render()}
+  else if(b.dataset.attTemplate){var hdr=["Attendance ID (auto-generated)","Member ID","Member Name","Profile Photo","Department","Cell Group","Service Type","Date","Arrival Time","Attendance Status","Recorded By","Remarks"];dl("member-attendance-template.csv",hdr.map(function(x){return '"'+x+'"'}).join(",")+"\r\n","text/csv")}
+  else if(b.dataset.mv){minuteViewId=b.dataset.mv;render()}
+  else if(b.dataset.minPrint){window.print()}
+  else if(b.dataset.fs){fsub=b.dataset.fs;out=null;rcpt=null;render()}
+  else if(b.dataset.rc){if(!canRead("fin")||!finGate)return;rcpt=b.dataset.rc;out=null;render();var rp=document.getElementById("rcpt");if(rp)rp.scrollIntoView()}
+  else if(b.dataset.rcx){rcpt=null;out=null;render()}
+  else if(b.dataset.rcc){var rx=D.fin.filter(function(r){return r.uid===rcpt})[0];if(rx){out={name:"receipt "+rx.rid,text:rcptText(rx)};render()}}
+  else if(b.dataset.prn){try{window.print()}catch(e){}}
+  else if(b.dataset.xa){var pr=b.dataset.xa.split(":"),ex=D.exp.filter(function(r){return r.uid===pr[0]})[0],sg=pr[1];if(!ex)return;
+    if((sg==="Approved"||sg==="Rejected")&&me.role==="overseer"&&ex.status==="Requested"){ex.status=sg;ex.apprBy=me.name;ex.apprDate=today()}
+    else if(sg==="Paid"&&lvl("fin")==="w"&&ex.status==="Approved"){ex.status="Paid";ex.paidBy=me.name;ex.paidDate=today()}
+    else return;
+    save();render()}
+  else if(b.dataset.rm){var rp2=b.dataset.rm.split(":"),k2=rp2[0];if(lvl("fin")!=="w"||(k2!=="exp"&&k2!=="stmt"))return;
+    if(b.dataset.sure){D[k2]=D[k2].filter(function(x){return x.uid!==rp2[1]||(k2==="exp"&&x.status!=="Requested"&&x.status!=="Rejected")});save();render()}else{b.dataset.sure="1";b.textContent="Tap again to confirm"}}
+  else if(b.dataset.fx){finExport(b.dataset.fx)}
+  else if(b.dataset.fdel){if(lvl("fin")!=="w")return;if(b.dataset.sure){D.finFiles=D.finFiles.filter(function(x){return x.uid!==b.dataset.fdel});save();render()}else{b.dataset.sure="1";b.textContent="Tap again to confirm"}}
+  else if(b.dataset.bk){if(!canRead("fin")||!finGate)return;D.lastBackup=today();save();bkTxt=JSON.stringify({kind:"ministry-finance-backup",date:today(),fin:D.fin,exp:D.exp,cash:D.cash,stmt:D.stmt,files:D.finFiles,tseq:D.tseq||0,rseq:D.rseq||0,eseq:D.eseq||0});dl("finance-backup-"+today()+".json",bkTxt,"application/json");render()}
+  else if(b.dataset.rs){if(me.role!=="overseer")return;var ta=document.getElementById("rsin"),bj;try{bj=JSON.parse(ta.value)}catch(e){bj=null}
+    if(!bj||bj.kind!=="ministry-finance-backup"){msg("That is not a finance backup. Paste the full backup text and try again.");return}
+    if(b.dataset.sure){D.fin=bj.fin||[];D.exp=bj.exp||[];D.cash=bj.cash||[];D.stmt=bj.stmt||[];D.finFiles=bj.files||[];D.tseq=bj.tseq||0;D.rseq=bj.rseq||0;D.eseq=bj.eseq||0;save();render();msg("Backup restored.")}else{b.dataset.sure="1";b.textContent="Tap again to replace all finance records with this backup"}}
+  else if(b.dataset.exp){if(canRead(b.dataset.exp)&&(b.dataset.exp!=="fin"||finGate)){report(b.dataset.exp);render()}}
+  else if(b.dataset.ap){if(lvl("mem")!=="w")return;var pu=D.pend.filter(function(x){return x.uid===b.dataset.ap})[0];if(pu){var nid=nextMemberId();if(!nid)return;var sd=document.querySelector('select[data-pd="'+pu.uid+'"]');D.mem.push({uid:uid(),no:nid,name:pu.name,phone:pu.phone,wa:pu.wa,email:pu.email,gender:pu.gender,dob:pu.dob,age:"",marital:pu.marital,loc:"",dept:sd?sd.value:"Other",status:"Active",joined:today(),pic:pu.pic});D.pend=D.pend.filter(function(x){return x.uid!==pu.uid});save();render()}}
+  else if(b.dataset.rj){if(lvl("mem")!=="w")return;if(b.dataset.sure){D.pend=D.pend.filter(function(x){return x.uid!==b.dataset.rj});save();render()}else{b.dataset.sure="1";b.textContent="Tap again to confirm"}}
+  else if(b.dataset.del){var p=b.dataset.del.split(":"),k=p[0];
+    if(k==="users"?(me.role!=="overseer"||p[1]===me.uid):!canDel(k))return;
+    if(b.dataset.sure){D[k]=D[k].filter(function(x){return x.uid!==p[1]});save();render()}else{b.dataset.sure="1";b.textContent="Tap again to confirm"}}
+});
+document.addEventListener("change",function(e){
+  var id=e.target.dataset&&e.target.dataset.st;if(!id||!me)return;var l=lvl("vis");if(l!=="w"&&l!=="e")return;
+  D.vis.forEach(function(x){if(x.uid===id)x.status=e.target.value});save();render();
+});
+render();
+})();
+</script>
+</body>
+</html>
